@@ -38,7 +38,7 @@ COPY --from=builder /build/requirements.txt .
 RUN pip install --no-cache /wheels/*.whl && rm -rf /wheels
 
 # Copy application
-COPY src/COPY src/COPY src/COPY src/COPY src/COPY src/COPY src/COPY src/COPY src/COPY src/COPY src/COPY src/COPY sr.0
+COPY src /app/src
 
 # Change ownership
 RUN chown -R appuser:appuser /app
@@ -46,7 +46,11 @@ RUN chown -R appuser:appuser /app
 # Switch to non-root user
 USER appuser
 
-# H# H# H# H# H#EAL# H# H# H# H# H#EAL# H# H# me# H# H# H# H# H#EAL# H# H# H# H# H#EAL# H# H# me# H# H# H# H# /loca# H# H# H#/health || e# H# H#  Expose port
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+  CMD curl -f http://localhost:8000/health || exit 1
+
+# Expose port
 EXPOSE 8000
 
 # Run application
