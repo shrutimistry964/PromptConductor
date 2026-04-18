@@ -1,0 +1,65 @@
+# Production Docker Compose configuration for LLM Orchestration Layer
+
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: llm-orch-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-orchestration_redis_pass}
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - llm-orchestration-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  orchestrator:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: llm-orchestrator
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      - REDIS_HOST=re      - REDIS_HOST=re      - REDIS_HOST=re      - REDIS_HOST=re      - REDIS_HOST=re      - REDIS_HOST=re      - R        - REDIS_HOST=re      - REDIS_HOST=re      - REDIS_HOST=re     OST=0.0.0.0
+      -      - T=      -    - API_WORKERS=${API_WORK      -      - T=      -    - API${     EY_REQ      -      - T=         -- ENAB      -      - T=       E      -      - T=      -    - API_WORKERS=${API_WORK      -      - T=      -    - API${     EY_REQVEL      -      -INFO}
+      - PYTHONUNBUFFERED=1
+      
+      # Model API keys
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_AP      - ANTHolumes:
+      - ./config:/app/config:ro
+      - .      - .      - .      th      - .    te      - .      - .  "-f"      - .      - . :800      - .        interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+    restark    restark    restark    resnetwork
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  redis_data:
+    driver: local
+
+networks:
+  llm-orchestration-network:
+    driver: bridge
