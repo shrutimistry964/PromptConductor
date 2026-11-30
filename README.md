@@ -1,4 +1,4 @@
-# 🚀 LLM Orchestration Layer - Enterprise-Grade Multi-Model Management Framework
+# 🚀 PromptConductor - Enterprise-Grade Multi-Model Management Framework
 
 > **A production-ready, scalable framework for orchestrating heterogeneous Large Language Models with intelligent selection, prompt optimization, response fusion, and cost governance—enabling enterprises to leverage multiple LLMs efficiently while minimizing operational expenses and maximizing output quality.**
 
@@ -25,7 +25,7 @@
 
 ## Executive Summary
 
-The **LLM Orchestration Layer** is an enterprise-grade framework that abstracts the complexity of managing multiple Language Models from different providers (OpenAI, Anthropic, Google, etc.). It provides:
+**PromptConductor** is an enterprise-grade LLM orchestration framework that abstracts the complexity of managing multiple Language Models from different providers (OpenAI, Anthropic, Google, etc.). It provides:
 
 - **Unified Interface**: Single API for accessing 20+ different LLMs
 - **Intelligent Routing**: Automatic model selection based on cost, latency, and quality metrics
@@ -58,7 +58,7 @@ In modern AI applications, organizations face critical challenges:
 
 ### The Solution
 
-LLM Orchestration Layer abstracts these complexities through:
+PromptConductor abstracts these complexities through:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -68,7 +68,7 @@ LLM Orchestration Layer abstracts these complexities through:
                        │
                        ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│            LLM Orchestration Layer (This Framework)             │
+│                PromptConductor (This Framework)                 │
 │                                                                 │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │
 │  │ Intelligence │  │ Optimization │  │    Quality   │          │
@@ -1068,8 +1068,8 @@ async def adaptive_tutor_system(student_level: str, topic: str, query: str):
 
 ```bash
 # Clone repository
-git clone https://github.com/org/llm-orchestration-layer.git
-cd llm-orchestration-layer
+git clone https://github.com/shrutimistry964/PromptConductor.git
+cd PromptConductor
 
 # Deploy with Docker Compose
 docker-compose -f docker/docker-compose.yml up -d
@@ -1580,8 +1580,8 @@ class GenerateRequest(BaseModel):
 
 ```bash
 # Clone and setup
-git clone https://github.com/org/llm-orchestration-layer.git
-cd llm-orchestration-layer
+git clone https://github.com/shrutimistry964/PromptConductor.git
+cd PromptConductor
 
 # Create environment
 python -m venv venv
@@ -1617,13 +1617,12 @@ This project follows several architectural principles:
 
 ---
 
-## Support & Community
+## Support & Author
 
-- 📚 **Documentation**: [https://docs.llm-orchestration.io](https://docs.llm-orchestration.io)
-- 🐛 **Issues**: [GitHub Issues](https://github.com/org/llm-orchestration-layer/issues)
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/org/llm-orchestration-layer/discussions)
-- 📧 **Email**: support@llm-orchestration.io
-- 🤝 **Community Slack**: [Join Slack](https://join.slack.com/t/llm-orchestration/shared_invite)
+- 👤 **Author**: Shruti Mistry ([@shrutimistry964](https://github.com/shrutimistry964))
+- 📦 **Repository**: [github.com/shrutimistry964/PromptConductor](https://github.com/shrutimistry964/PromptConductor)
+- 🐛 **Issues**: [GitHub Issues](https://github.com/shrutimistry964/PromptConductor/issues)
+- 💬 **Discussions**: [GitHub Discussions](https://github.com/shrutimistry964/PromptConductor/discussions)
 
 ---
 
@@ -1645,14 +1644,14 @@ Built with ❤️ using:
 
 ## Citation
 
-If you use LLM Orchestration Layer in your research, please cite:
+If you use PromptConductor in your research, please cite:
 
 ```bibtex
-@software{llm_orchestration_2024,
-  title={LLM Orchestration Layer: Enterprise-Grade Multi-Model Management Framework},
-  author={Your Organization},
-  year={2024},
-  url={https://github.com/org/llm-orchestration-layer}
+@software{promptconductor_2026,
+  title={PromptConductor: Enterprise-Grade Multi-Model Management Framework},
+  author={Shruti Mistry},
+  year={2026},
+  url={https://github.com/shrutimistry964/PromptConductor}
 }
 ```
 
@@ -1662,4 +1661,4 @@ If you use LLM Orchestration Layer in your research, please cite:
 
 Start with our [Quick Start Guide](QUICKSTART.md) or explore [Advanced Examples](examples/).
 
-Made with ❤️ for the AI community.
+Made with ❤️ by Shruti Mistry.
